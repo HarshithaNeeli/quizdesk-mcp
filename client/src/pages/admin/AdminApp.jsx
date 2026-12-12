@@ -3,6 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import { adminApi } from "./adminApi.js";
 import AdminLogin from "./AdminLogin.jsx";
 import AdminDashboard from "./AdminDashboard.jsx";
+import QuizEditor from "./QuizEditor.jsx";
+import QuizResults from "./QuizResults.jsx";
 
 export default function AdminApp() {
   const [state, setState] = useState("checking"); // checking | out | in
@@ -24,7 +26,8 @@ export default function AdminApp() {
   return (
     <Routes>
       <Route index element={<AdminDashboard onLogout={logout} onExpired={() => setState("out")} />} />
-      {/* Editor and results routes are added in 8B */}
+      <Route path="quiz/:id" element={<QuizEditor onExpired={() => setState("out")} />} />
+      <Route path="quiz/:id/results" element={<QuizResults onExpired={() => setState("out")} />} />
     </Routes>
   );
 }
