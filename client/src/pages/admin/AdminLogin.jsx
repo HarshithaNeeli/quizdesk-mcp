@@ -25,16 +25,37 @@ export default function AdminLogin({ onLoggedIn }) {
     <div className="container" style={{ maxWidth: 420, paddingTop: 60 }}>
       <div className="brand" style={{ textAlign: "center", marginBottom: 16 }}>Quiz<span>Desk</span></div>
       <form className="card" onSubmit={handleSubmit}>
-        <h2>Teacher login</h2>
-        <p className="muted">Sign in to manage your quizzes and results.</p>
+        <h2>Teacher portal</h2>
+        <p className="muted">Enter your username and password to open your dashboard.</p>
+
         <label style={{ fontWeight: 600 }}>Username</label>
-        <input className="input" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required />
+        <input
+          className="input"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Type admin here"
+          autoComplete="username"
+          required
+        />
+
         <label style={{ fontWeight: 600, display: "block", marginTop: 12 }}>Password</label>
-        <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+        <input
+          className="input"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Type 123456 here"
+          autoComplete="current-password"
+          required
+        />
+
         {error && <p className="sq-error">{error}</p>}
         <button className="btn" style={{ width: "100%", marginTop: 16 }} disabled={busy}>
           {busy ? "Signing in…" : "Sign in"}
         </button>
+        <p className="muted" style={{ marginTop: 12, marginBottom: 0 }}>
+          Testing? Username <b>admin</b>, password <b>123456</b>.
+        </p>
       </form>
     </div>
   );

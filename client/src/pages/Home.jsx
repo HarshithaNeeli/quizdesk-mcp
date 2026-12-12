@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import JoinQuiz from "../components/JoinQuiz.jsx";
 
 const steps = [
@@ -9,23 +9,32 @@ const steps = [
 ];
 
 export default function Home() {
+  const navigate = useNavigate();
+
+  // Always sign out first, so the teacher portal asks for username and password
+  async function enterTeacherPortal() {
+    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+    navigate("/admin");
+  }
+
   return (
     <>
       <header className="topbar">
         <div className="container">
           <div className="brand">Quiz<span>Desk</span></div>
-          <Link to="/admin" className="btn secondary">Teacher login</Link>
+          <button className="btn secondary" onClick={enterTeacherPortal}>Teacher login</button>
         </div>
       </header>
 
       <main className="container">
         <JoinQuiz />
+
         <section className="card" style={{ textAlign: "center", padding: "40px 24px" }}>
           <h1 style={{ fontSize: 32 }}>Claude writes it. QuizDesk runs it.</h1>
           <p className="muted">
             Turn a Claude chat into a live, auto-scored quiz with a public link and a results dashboard.
           </p>
-          <Link to="/admin" className="btn">Open dashboard</Link>
+          <button className="btn" onClick={enterTeacherPortal}>Teacher dashboard</button>
         </section>
 
         {steps.map((s) => (
