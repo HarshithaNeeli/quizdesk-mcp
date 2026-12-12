@@ -1,0 +1,32 @@
+.sq-wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+.sq-center { text-align: center; }
+.sq-meta { display: flex; gap: 8px; margin: 12px 0 20px; }
+.sq-form label { display: block; font-weight: 600; margin: 14px 0 6px; }
+.sq-form .btn { margin-top: 18px; width: 100%; }
+
+.sq-error { color: var(--danger); font-weight: 600; margin: 12px 0; }
+.sq-good { color: var(--success); font-weight: 600; }
+.sq-bad { color: var(--danger); font-weight: 600; }
+
+.sq-sticky {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); padding: 8px 0 12px;
+}
+.sq-bar { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+.sq-progress { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.sq-progress div { height: 100%; background: var(--primary); transition: width 0.2s; }
+
+.sq-qnum { color: var(--primary); font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.sq-qtext { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+
+.sq-option {
+  display: flex; gap: 10px; align-items: center;
+  padding: 12px; margin-bottom: 8px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+}
+.sq-option:hover { border-color: var(--primary); }
+.sq-option.selected { border-color: var(--primary); background: var(--primary-soft); }
+.sq-option input { accent-color: var(--primary); width: 18px; height: 18px; }
+
+.sq-score { font-size: 44px; font-weight: 800; color: var(--primary); margin: 8px 0; }
+.sq-submit { width: 100%; margin: 8px 0 32px; padding: 14px; }

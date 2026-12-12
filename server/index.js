@@ -7,6 +7,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { connectDb, getDbStatus } from './config/db.js';
 import mcpRouter from "./routes/mcp.js";
+import studentRouter from "./routes/student.js";
+import adminRouter from "./routes/admin.js";
+
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, '..', 'client', 'dist');
@@ -33,6 +36,9 @@ app.use(
 app.use(cors());
 app.use(express.json({ limit: '2mb' }));
 app.use("/mcp", mcpRouter);
+app.use("/api/quizzes", studentRouter);
+app.use("/api/admin", adminRouter);
+
 
 app.get('/health', (_req, res) => {
   res.json({ ok: true, db: getDbStatus() });

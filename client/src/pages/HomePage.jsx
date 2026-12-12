@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import JoinQuiz from "../components/JoinQuiz.jsx";
 
 const steps = [
   { n: "1", title: "Ask Claude", text: "Tell your own Claude: \"Make a 20-question quiz on photosynthesis for class 8.\"" },
@@ -18,6 +19,7 @@ export default function Home() {
       </header>
 
       <main className="container">
+        <JoinQuiz />
         <section className="card" style={{ textAlign: "center", padding: "40px 24px" }}>
           <h1 style={{ fontSize: 32 }}>Claude writes it. QuizDesk runs it.</h1>
           <p className="muted">

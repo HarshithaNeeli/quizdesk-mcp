@@ -83,3 +83,10 @@ a:hover { text-decoration: underline; }
 .topbar .container { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
 .brand { font-weight: 800; font-size: 20px; color: var(--text); }
 .brand span { color: var(--primary); }
+
+/* Join quiz box */
+.join-card { text-align: center; border-top: 4px solid var(--primary); }
+.join-form { display: flex; gap: 8px; margin-top: 12px; }
+.join-form .input { flex: 1; }
+.join-error { color: var(--danger); font-weight: 600; margin: 12px 0 0; }
+@media (max-width: 480px) { .join-form { flex-direction: column; } }
