@@ -1,0 +1,49 @@
+import { Link } from "react-router-dom";
+
+const steps = [
+  { n: "1", title: "Ask Claude", text: "Tell your own Claude: \"Make a 20-question quiz on photosynthesis for class 8.\"" },
+  { n: "2", title: "QuizDesk hosts it", text: "Claude sends the questions to QuizDesk. You get a public link instantly." },
+  { n: "3", title: "Students take it", text: "Scoring happens on our server. The answer key is never visible to students." },
+  { n: "4", title: "Review and edit", text: "See every result, fix any question, and ask Claude what to reteach." },
+];
+
+export default function Home() {
+  return (
+    <>
+      <header className="topbar">
+        <div className="container">
+          <div className="brand">Quiz<span>Desk</span></div>
+          <Link to="/admin" className="btn secondary">Teacher login</Link>
+        </div>
+      </header>
+
+      <main className="container">
+        <section className="card" style={{ textAlign: "center", padding: "40px 24px" }}>
+          <h1 style={{ fontSize: 32 }}>Claude writes it. QuizDesk runs it.</h1>
+          <p className="muted">
+            Turn a Claude chat into a live, auto-scored quiz with a public link and a results dashboard.
+          </p>
+          <Link to="/admin" className="btn">Open dashboard</Link>
+        </section>
+
+        {steps.map((s) => (
+          <section className="card" key={s.n} style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+            <div
+              style={{
+                minWidth: 36, height: 36, borderRadius: "50%",
+                background: "var(--primary-soft)", color: "var(--primary)",
+                display: "grid", placeItems: "center", fontWeight: 700,
+              }}
+            >
+              {s.n}
+            </div>
+            <div>
+              <h3>{s.title}</h3>
+              <p className="muted" style={{ margin: 0 }}>{s.text}</p>
+            </div>
+          </section>
+        ))}
+      </main>
+    </>
+  );
+}
